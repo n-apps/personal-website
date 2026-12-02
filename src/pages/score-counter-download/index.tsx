@@ -116,14 +116,8 @@ export function ScoreCounterDownloadPage() {
 
   return (
     <div className='sc-download min-h-screen px-5 sm:px-8'>
-      <header className='mx-auto flex max-w-[1260px] items-center pt-6 sm:pt-8'>
-        <img
-          src='/images/score-counter/logo.svg'
-          width={48}
-          height={48}
-          alt='Score Counter'
-          className='sc-logo size-12 dark:invert'
-        />
+      <header className='sc-header mx-auto flex min-h-12 max-w-[1260px] items-center pt-6 sm:pt-8'>
+        <span className='sc-wordmark'>Score Counter</span>
       </header>
       <main className='mx-auto flex max-w-[1260px] flex-col items-center pb-8 text-center'>
         <section aria-labelledby='download-heading' className='sc-hero'>
