@@ -2,9 +2,9 @@ import { defineConfig } from 'vite'
 import path from 'path'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
-import { notFoundMetadata, routeHead, routeMetadata } from './src/lib/route-metadata'
-import fontAssets from './src/data/font-assets.json'
-import { withContentSecurityPolicy } from './src/lib/security-policy.server'
+import { notFoundMetadata, routeHead, routeMetadata } from './src/lib/route-metadata.ts'
+import fontAssets from './src/data/font-assets.json' with { type: 'json' }
+import { withContentSecurityPolicy } from './src/lib/security-policy.server.ts'
 
 export default defineConfig(({ isSsrBuild }) => ({
   base: '/',
@@ -45,7 +45,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   resolve: {
     alias: {
       // Alias @ to the src directory
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
 

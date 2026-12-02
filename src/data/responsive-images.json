@@ -957,44 +957,6 @@
       }
     ]
   },
-  "/images/white-label-esim-contrast.png": {
-    "width": 1920,
-    "height": 1080,
-    "avif": [
-      {
-        "src": "/images/optimized/white-label-esim-contrast-576-20a23d6107.avif",
-        "width": 576,
-        "bytes": 5820
-      },
-      {
-        "src": "/images/optimized/white-label-esim-contrast-1152-a6a9a0b400.avif",
-        "width": 1152,
-        "bytes": 11662
-      },
-      {
-        "src": "/images/optimized/white-label-esim-contrast-1728-589130a506.avif",
-        "width": 1728,
-        "bytes": 17431
-      }
-    ],
-    "webp": [
-      {
-        "src": "/images/optimized/white-label-esim-contrast-576-657e930514.webp",
-        "width": 576,
-        "bytes": 7164
-      },
-      {
-        "src": "/images/optimized/white-label-esim-contrast-1152-caf60c81eb.webp",
-        "width": 1152,
-        "bytes": 16638
-      },
-      {
-        "src": "/images/optimized/white-label-esim-contrast-1728-62eb34c077.webp",
-        "width": 1728,
-        "bytes": 27260
-      }
-    ]
-  },
   "/images/white-label-esim-cover.png": {
     "width": 1920,
     "height": 1080,
