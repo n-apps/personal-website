@@ -14,14 +14,14 @@ export function ProductShowcase() {
         Simple by <em className='sc-highlight'>design</em>
       </h2>
       <div className='mt-10 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-2 md:gap-6'>
-        <article className='sc-score-panel relative w-full min-w-0 min-h-[320px] aspect-square overflow-hidden rounded-3xl bg-[#17171D] text-white md:row-span-2 md:aspect-auto md:rounded-[32px]'>
+        <article className='sc-score-panel relative w-full min-w-0 min-h-[320px] aspect-square overflow-hidden rounded-3xl bg-[#171D1E] text-white md:row-span-2 md:aspect-auto md:rounded-[32px]'>
           <div className='absolute inset-x-[6%] top-[6%]'>
             <h3 className='text-[clamp(27px,3vw,39px)] font-extrabold leading-[1.2]'>
               Score your{' '}
               <em className='sc-highlight sc-highlight-yellow'>way</em>
             </h3>
-            <p className='mt-2 text-[clamp(13px,1.4vw,18px)] text-[#BDBBC5]'>
-              Every player. Every game. Every point.
+            <p className='mt-2 text-[clamp(14px,1.4vw,18px)] text-[#BFC8CA]'>
+              Custom colours and saved game templates for any game you play.
             </p>
           </div>
           <ResponsiveImage
@@ -35,22 +35,22 @@ export function ProductShowcase() {
             className={`${phone} bottom-0 left-[2.5%] w-[95%] md:left-[5%] md:w-[90%]`}
           />
         </article>
-        <article className='relative w-full min-w-0 min-h-[180px] aspect-[350/202] rounded-3xl bg-[#D7FAEA] text-[#17171D] md:aspect-[616/294] md:rounded-[32px]'>
+        <article className='relative w-full min-w-0 min-h-[180px] aspect-[350/202] rounded-3xl bg-[#A0F2E5] text-[#171D1E] md:aspect-[616/294] md:rounded-[32px]'>
           <div className='absolute left-[5.4%] top-[9%]'>
             <h3 className='text-[clamp(21px,2.3vw,32px)] font-extrabold leading-[1.18]'>
               See score
               <br />
               progress
             </h3>
-            <p className='mt-3 text-[clamp(12px,1.25vw,17px)] leading-[1.45] text-[#476455]'>
-              Follow every turn.
+            <p className='mt-3 text-[clamp(14px,1.25vw,17px)] leading-[1.45] text-[#004F47]'>
+              A graph of every round shows
               <br />
-              Watch the lead change.
+              who’s pulling ahead, and when.
             </p>
           </div>
           <div
             aria-hidden='true'
-            className='absolute right-[7%] top-[13%] h-[70%] w-[32%] rotate-[14deg] rounded-[24px] bg-[#FFE45E]'
+            className='absolute right-[7%] top-[13%] h-[70%] w-[32%] rotate-[14deg] rounded-[24px] bg-[#A3C9FF]'
           />
           <ResponsiveImage
             src={asset('score-progress')}
@@ -64,20 +64,20 @@ export function ProductShowcase() {
           />
           <RiLineChartLine
             aria-hidden='true'
-            className='absolute bottom-[12%] right-[41%] size-9 rounded-full bg-[#05C889] p-1.5 text-white shadow-[0_1px_2px_oklch(0_0_0/0.12),0_4px_12px_oklch(0_0_0/0.08)] lg:size-16 lg:p-3'
+            className='absolute bottom-[12%] right-[41%] size-9 rounded-full bg-[#00675D] p-1.5 text-white shadow-[0_1px_2px_oklch(0_0_0/0.12),0_4px_12px_oklch(0_0_0/0.08)] lg:size-16 lg:p-3'
           />
         </article>
-        <article className='sc-tools-panel relative w-full min-w-0 min-h-[190px] aspect-[350/202] overflow-hidden rounded-3xl bg-[#FFE6DB] text-[#17171D] md:aspect-[616/294] md:rounded-[32px]'>
+        <article className='sc-tools-panel relative w-full min-w-0 min-h-[190px] aspect-[350/202] overflow-hidden rounded-3xl bg-[#FFDBCB] text-[#171D1E] md:aspect-[616/294] md:rounded-[32px]'>
           <div className='absolute left-[5.4%] top-[9%]'>
             <h3 className='text-[clamp(20px,2.2vw,31px)] font-extrabold leading-[1.2]'>
               Dice built in.
               <br />
               Timer built in.
             </h3>
-            <p className='mt-3 text-[clamp(12px,1.25vw,17px)] leading-[1.45] text-[#795C50]'>
-              Roll the dice. Set the pace.
+            <p className='mt-3 text-[clamp(14px,1.25vw,17px)] leading-[1.45] text-[#703715]'>
+              Roll dice and time turns without
               <br />
-              Keep the game going.
+              switching apps mid-game.
             </p>
           </div>
           <ResponsiveImage
@@ -102,7 +102,7 @@ export function ProductShowcase() {
           />
           <RiDice5Fill
             aria-hidden='true'
-            className='absolute bottom-[12%] left-[6%] size-9 -rotate-[10deg] rounded-lg bg-white p-1.5 text-[#D88868] shadow-[0_1px_2px_oklch(0_0_0/0.12),0_4px_12px_oklch(0_0_0/0.08)] lg:size-12 lg:rounded-xl lg:p-2'
+            className='absolute bottom-[12%] left-[6%] size-9 -rotate-[10deg] rounded-lg bg-white p-1.5 text-[#8D4E2A] shadow-[0_1px_2px_oklch(0_0_0/0.12),0_4px_12px_oklch(0_0_0/0.08)] lg:size-12 lg:rounded-xl lg:p-2'
           />
         </article>
       </div>

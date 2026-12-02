@@ -45,7 +45,7 @@ function StoreButtons() {
           href={href}
           data-goatcounter-click={event}
           aria-label={`Get Score Counter ${label.replace('For ', 'for ')} on ${store}`}
-          className='group inline-flex min-h-14 min-w-[11.5rem] items-center gap-3 rounded-xl bg-primary px-4 text-primary-foreground shadow-[0_1px_1px_oklch(0_0_0/0.12),0_8px_20px_oklch(0_0_0/0.08)] transition-[opacity,transform,box-shadow] hover:opacity-90 hover:shadow-[0_2px_2px_oklch(0_0_0/0.14),0_12px_24px_oklch(0_0_0/0.12)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground motion-reduce:transition-none motion-reduce:active:scale-100'>
+          className='group inline-flex min-h-14 min-w-[11.5rem] items-center gap-3 rounded-xl bg-[var(--sc-primary)] px-4 text-[var(--sc-on-primary)] shadow-[0_1px_1px_oklch(0_0_0/0.12),0_8px_20px_oklch(0_0_0/0.08)] transition-[opacity,transform,box-shadow] hover:opacity-90 hover:shadow-[0_2px_2px_oklch(0_0_0/0.14),0_12px_24px_oklch(0_0_0/0.12)] active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground motion-reduce:transition-none motion-reduce:active:scale-100'>
           <Icon size={29} aria-hidden='true' className='shrink-0' />
           <span className='flex flex-col items-start justify-center text-left leading-none'>
             <span className='text-[0.62rem] font-normal opacity-80'>
@@ -140,9 +140,11 @@ export function ScoreCounterDownloadPage() {
             <div className='mt-8 flex flex-wrap justify-center gap-4 lg:mt-14 lg:justify-start lg:gap-6'>
               <StoreButtons />
             </div>
-            <p className='mt-4 text-sm text-[var(--sc-muted)]'>
-              Ad-free. For iOS and Android.
-            </p>
+            <ul className='sc-perks' aria-label='Highlights'>
+              <li>No ads</li>
+              <li>No account needed</li>
+              <li>iOS &amp; Android</li>
+            </ul>
           </SectionAnimate>
           <SectionAnimate delay={0.15} className='sc-hero-visual'>
             <div className='sc-hero-shader' aria-hidden='true'>
@@ -163,13 +165,13 @@ export function ScoreCounterDownloadPage() {
                 offsetY={0}
                 frame={103842.85699999995}
                 colors={[
-                  '#FFD667',
-                  '#FFB196',
-                  '#D88868',
-                  '#C978A9',
-                  '#8B9FCB',
-                  '#05C889',
-                  '#FFE45E',
+                  '#A0F2E5',
+                  '#FFB690',
+                  '#3AB0A2',
+                  '#A3C9FF',
+                  '#FFDBCB',
+                  '#84D6C9',
+                  '#D3E4FF',
                 ]}
                 colorBack='#00000000'
                 style={{ width: '100%', height: '100%' }}
@@ -177,7 +179,7 @@ export function ScoreCounterDownloadPage() {
             </div>
             <video
               ref={videoRef}
-              width={238}
+              width={223}
               height={459}
               poster='/images/score-counter/hero-poster.webp'
               aria-label='Score Counter app preview'
@@ -196,7 +198,7 @@ export function ScoreCounterDownloadPage() {
               type='button'
               aria-label={isPlaying ? 'Pause app preview' : 'Play app preview'}
               onClick={togglePlayback}
-              className='absolute bottom-0 right-0 flex size-11 items-center justify-center rounded-full bg-background text-foreground card-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground'>
+              className='absolute bottom-0 right-0 flex size-11 items-center justify-center rounded-full bg-[var(--sc-ground)] text-[var(--sc-ink)] card-shadow focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground'>
               {isPlaying ?
                 <RiPauseMiniFill size={22} aria-hidden='true' />
               : <RiPlayMiniFill size={22} aria-hidden='true' />}
@@ -208,17 +210,19 @@ export function ScoreCounterDownloadPage() {
             aria-labelledby='social-proof-heading'
             className='sc-social-proof w-full'>
             <h2 id='social-proof-heading'>
-              Join the 1,100,000 users on Score Counter app
+              Join <strong>1.1M+ players</strong> keeping score with Score Counter
             </h2>
-            <p>
-              Rated{' '}
-              <a
-                href={stores[1].href}
-                data-goatcounter-click='score-counter-rating-google-play'
-                className='underline underline-offset-4 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground'>
-                4.9 stars
-              </a>{' '}
-              on the Google Play Store
+            <p className='sc-rating'>
+              <span className='sc-stars' aria-hidden='true'>★★★★★</span>
+              <span>
+                <a
+                  href={stores[1].href}
+                  data-goatcounter-click='score-counter-rating-google-play'
+                  className='font-semibold text-[var(--sc-ink)] underline underline-offset-4 hover:text-[var(--sc-primary)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground'>
+                  Rated 4.9
+                </a>{' '}
+                on Google Play
+              </span>
             </p>
           </section>
         </SectionAnimate>
@@ -246,6 +250,23 @@ export function ScoreCounterDownloadPage() {
                 pop-ups getting in the way.
               </p>
             </div>
+            <div className='sc-founder'>
+              <img
+                src='/images/score-counter/roma-avatar.webp'
+                width={56}
+                height={56}
+                loading='lazy'
+                decoding='async'
+                alt='Portrait of Roma'
+                className='sc-founder-avatar'
+              />
+              <p className='text-base leading-snug'>
+                <span className='block font-semibold'>Roma</span>
+                <span className='text-[var(--sc-muted)]'>
+                  Designer and maker of Score Counter
+                </span>
+              </p>
+            </div>
           </section>
         </SectionAnimate>
         <div className='w-full max-w-3xl'>
@@ -268,6 +289,10 @@ export function ScoreCounterDownloadPage() {
                 for{' '}
                 <span className='italic'>game night.</span>
               </h2>
+              <p className='sc-rating mt-4 text-base text-[var(--sc-muted)]'>
+                <span className='sc-stars' aria-hidden='true'>★★★★★</span>
+                <span>4.9 average on Google Play</span>
+              </p>
               <button
                 type='button'
                 onClick={showMoreReviews}
@@ -275,7 +300,7 @@ export function ScoreCounterDownloadPage() {
                 aria-busy={reviewsLoading}
                 data-goatcounter-click='score-counter-more-reviews'
                 aria-controls='score-counter-reviews'
-                className='sc-reviews-more group mt-6 inline-flex min-h-12 cursor-pointer items-center gap-3 rounded-xl bg-[#ffb196] px-5 py-3 text-base font-medium text-[#17171d] transition-colors hover:bg-[#ff9c7a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground aria-disabled:cursor-wait motion-reduce:transition-none'>
+                className='sc-reviews-more group mt-6 inline-flex min-h-12 cursor-pointer items-center gap-3 rounded-xl bg-[#FFB690] px-5 py-3 text-base font-medium text-[#341100] transition-colors hover:bg-[#FFDBCB] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground aria-disabled:cursor-wait motion-reduce:transition-none'>
                 <span>More from users</span>
                 <span className='flex size-6 shrink-0 items-center justify-center transition-transform group-hover:rotate-[-12deg] motion-reduce:transition-none motion-reduce:group-hover:rotate-0'>
                   <RiRestartFill
@@ -318,11 +343,11 @@ export function ScoreCounterDownloadPage() {
                         ease: [0.22, 1, 0.36, 1],
                       }
                   }
-                  className='sc-review flex min-h-[216px] flex-col rounded-[30px] p-6 sm:p-8'>
+                  className='sc-review flex flex-col md:min-h-[216px] rounded-[30px] p-6 sm:p-8'>
                   <blockquote className='flex-1 text-lg leading-[1.35] lg:text-xl'>
                     <p>{quote}</p>
                   </blockquote>
-                  <figcaption className='mt-8 text-sm'>
+                  <figcaption className='sc-review-source mt-8 text-sm font-medium'>
                     Google Play review
                   </figcaption>
                 </m.figure>
@@ -336,9 +361,9 @@ export function ScoreCounterDownloadPage() {
             aria-labelledby='closing-download-heading'
             className='w-full py-12 sm:py-16'>
             <h2 id='closing-download-heading' className='sc-section-title'>
-              Keep score.
+              Ready for your
               <br />
-              Keep playing.
+              next <em className='sc-highlight'>game night?</em>
             </h2>
             <div className='mt-7 flex flex-wrap justify-center gap-4'>
               <StoreButtons />
@@ -1008,14 +1033,14 @@ export function ScoreCounterDownloadPage() {
           <Link
             to='/'
             data-goatcounter-click='score-counter-footer-portfolio'
-            className='inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground'>
+            className='inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--sc-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground'>
             Roma
           </Link>
         </span>
         <Link
           to='/score-counter/privacy/'
           data-goatcounter-click='score-counter-footer-privacy'
-          className='inline-flex min-h-11 items-center underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground'>
+          className='inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[var(--sc-ink)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground'>
           Privacy Policy
         </Link>
         <ThemeToggle />
