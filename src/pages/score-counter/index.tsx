@@ -64,9 +64,9 @@ export function ScoreCounterPage() {
       <SectionAnimate delay={0.1}>
         <CaseFigure
           src='/images/score-counter-hero.jpg'
-          width={1920}
-          height={1080}
-          alt='People using Score Counter on a phone during a tabletop game'
+          width={1672}
+          height={941}
+          alt='A player holding a phone that displays four scores during a tabletop game'
           caption='One phone replaces the score sheet at the table.'
           eager
         />
