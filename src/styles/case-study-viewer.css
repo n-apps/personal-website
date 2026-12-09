@@ -1,3 +1,4 @@
+/* Loaded with prerendered case studies so the trigger is positioned at first paint. */
 .case-study-viewer__trigger {
   position: absolute;
   inset: 0;

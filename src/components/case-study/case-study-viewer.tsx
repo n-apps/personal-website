@@ -1,6 +1,5 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { RiCloseLine, RiFullscreenLine } from '@remixicon/react';
-import './case-study-viewer.css';
 
 type CaseStudyViewerProps = {
   label: string;
