@@ -17,6 +17,7 @@ import {
   OutcomeGrid,
   SectionHeading,
 } from '@/components/case-study/case-study-components';
+import { ScreenPair } from './ScreenPair';
 
 const facts = [
   { label: 'Role', value: 'Solo designer & developer' },
@@ -92,27 +93,19 @@ export function ScoreCounterPage() {
       </SectionAnimate>
 
       <SectionAnimate delay={0.15}>
-        <CaseFigure
-          src='/images/score-counter-evolution.png'
-          width={1920}
-          height={1080}
-          alt='Score Counter interface in 2018 and 2025, showing the change from small score rows to large named counter cards'
-          caption='From compact score rows in 2018 to larger, named counters in 2025.'
+        <ScreenPair
+          title='the early and current scoreboards'
+          caption='The 2018 scoreboard used numbered rows. The current board gives each player a named card.'
+          width={1015}
+          height={2137}
+          screens={[
+            { name: 'before', alt: 'Early Android scoreboard with five numbered counters in colored rows' },
+            { name: 'after', alt: 'Current Android scoreboard with six named players and large scores in a two-column grid' },
+          ]}
         />
       </SectionAnimate>
 
       <SectionAnimate delay={0.17}>
-        <CaseVideo
-          src='/videos/score-counter-flow.web.mp4'
-          poster='/images/score-counter-flow-poster.webp'
-          width={1920}
-          height={1080}
-          label='Score Counter core interaction from opening the app to changing a score'
-          caption='A quick game takes three steps. Open the app, add counters, and tap to score.'
-        />
-      </SectionAnimate>
-
-      <SectionAnimate delay={0.19}>
         <div className='flex flex-col' style={{ gap: innerGap }}>
           <SectionHeading>Picking up where you left off</SectionHeading>
           <Body>
@@ -128,7 +121,33 @@ export function ScoreCounterPage() {
         </div>
       </SectionAnimate>
 
+      <SectionAnimate delay={0.19}>
+        <ScreenPair
+          title='score history and game results'
+          caption='See how scores changed during a game, then check the final standings.'
+          width={1015}
+          height={2137}
+          screens={[
+            { name: 'log', alt: 'Score history chart showing how four players’ scores changed during a game' },
+            { name: 'chart', alt: 'Finished game showing a results podium, final scores, and a Play again button' },
+          ]}
+        />
+      </SectionAnimate>
+
       <SectionAnimate delay={0.21}>
+        <ScreenPair
+          title='the dice roller and timer'
+          caption='The dice roller and timer replace two more things at the table.'
+          width={1060}
+          height={2240}
+          screens={[
+            { name: 'dice', alt: 'Dice roller showing two six-sided dice with a total of ten' },
+            { name: 'timer', alt: 'Game timer counting down with a progress ring and a Pause button' },
+          ]}
+        />
+      </SectionAnimate>
+
+      <SectionAnimate delay={0.23}>
         <div className='flex flex-col' style={{ gap: innerGap }}>
           <SectionHeading>Pro for regular players</SectionHeading>
           <Body>
@@ -144,7 +163,20 @@ export function ScoreCounterPage() {
         </div>
       </SectionAnimate>
 
-      <SectionAnimate delay={0.23}>
+      <SectionAnimate delay={0.25}>
+        <ScreenPair
+          title='the scoring board and Pro upgrade'
+          caption='The scoring board and the one-time Pro upgrade.'
+          width={1060}
+          height={2240}
+          screens={[
+            { name: 'home', alt: 'Scoreboard with four player cards and progress toward a target of 200 points' },
+            { name: 'pro', alt: 'Pro upgrade screen listing templates, rankings, exports, and unlimited games in progress' },
+          ]}
+        />
+      </SectionAnimate>
+
+      <SectionAnimate delay={0.27}>
         <CaseVideo
           src='/videos/score-counter-bonus.web.mp4'
           poster='/images/score-counter-bonus-poster.webp'
@@ -155,7 +187,7 @@ export function ScoreCounterPage() {
         />
       </SectionAnimate>
 
-      <SectionAnimate delay={0.25}>
+      <SectionAnimate delay={0.29}>
         <div className='flex flex-wrap items-center gap-x-5 gap-y-3'>
           <Link
             to='/work/score-counter/reviews/'
@@ -177,7 +209,7 @@ export function ScoreCounterPage() {
         </div>
       </SectionAnimate>
 
-      <SectionAnimate delay={0.27}>
+      <SectionAnimate delay={0.31}>
         <CaseNavigation next='/work/design-system/' />
       </SectionAnimate>
     </div>
