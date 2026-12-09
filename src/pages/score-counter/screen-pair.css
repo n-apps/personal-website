@@ -1,5 +1,4 @@
 .screen-pair__preview {
-  position: relative;
   display: grid;
   width: 100%;
   grid-template-columns: repeat(2, minmax(0, 10rem));
@@ -10,54 +9,12 @@
   border: 1px solid var(--image-outline);
   border-radius: 1rem;
   background: var(--secondary);
-  cursor: zoom-in;
 }
 
 .screen-pair__preview img {
   width: 100%;
   height: auto;
   outline: none;
-}
-
-.screen-pair__expand {
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  display: grid;
-  width: 1.75rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid var(--image-outline);
-  border-radius: 50%;
-  background: var(--background);
-  color: var(--foreground);
-}
-
-html:has(.screen-pair__dialog[open]) {
-  overflow: hidden;
-}
-
-.screen-pair__dialog {
-  position: fixed;
-  inset: 0;
-  width: 100dvw;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 3.75rem clamp(0.75rem, 3vw, 2rem);
-  background: transparent;
-  cursor: zoom-out;
-}
-
-.screen-pair__dialog[open] {
-  display: grid;
-  place-items: center;
-}
-
-.screen-pair__dialog::backdrop {
-  background: rgb(13 15 20 / 0.65);
-  backdrop-filter: blur(16px);
 }
 
 .screen-pair__enlarged {
@@ -78,23 +35,4 @@ html:has(.screen-pair__dialog[open]) {
   outline: none;
   pointer-events: auto;
   cursor: default;
-}
-
-.screen-pair__close {
-  position: absolute;
-  top: max(0.75rem, env(safe-area-inset-top));
-  right: max(0.75rem, env(safe-area-inset-right));
-  display: grid;
-  width: 2.75rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid rgb(255 255 255 / 0.3);
-  border-radius: 50%;
-  background: rgb(13 15 20 / 0.65);
-  color: white;
-  cursor: pointer;
-}
-
-.screen-pair__close:hover {
-  background: rgb(13 15 20 / 0.9);
 }

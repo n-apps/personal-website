@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useId } from "react";
 import { Link } from "react-router";
 import {
   RiArrowLeftLine,
@@ -12,6 +12,7 @@ import { AnimatePresence, m } from "motion/react";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { useViewportVideo } from "@/components/ui/use-viewport-video";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+import { CaseStudyViewer } from "./case-study-viewer";
 import { nbsp } from "@/lib/nbsp";
 import {
   fluidBase,
@@ -229,6 +230,7 @@ export function CaseFigure({
   alt,
   caption,
   eager = false,
+  bleed = false,
 }: {
   src: string;
   width: number;
@@ -236,22 +238,33 @@ export function CaseFigure({
   alt: string;
   caption: string;
   eager?: boolean;
+  bleed?: boolean;
 }) {
+  const captionId = useId();
+  const preview = (
+    <ImageWithFallback
+      src={src}
+      width={width}
+      height={height}
+      alt={alt}
+      className={bleed ? "case-media w-full rounded-none sm:rounded-xl" : "case-media block w-full rounded-xl"}
+      loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : "auto"}
+      decoding="async"
+      bleed={bleed}
+    />
+  );
+
   return (
-    <figure className="-mx-4 sm:mx-0">
-      <ImageWithFallback
-        src={src}
-        sizes="(min-width: 640px) 576px, 100vw"
-        width={width}
-        height={height}
-        alt={alt}
-        className="case-media w-full rounded-none sm:rounded-xl"
-        loading={eager ? "eager" : "lazy"}
-        fetchPriority={eager ? "high" : "auto"}
-        decoding="async"
-      />
+    <figure className={bleed ? "-mx-4 sm:mx-0" : undefined}>
+      {bleed ? preview : (
+        <CaseStudyViewer label={alt} captionId={captionId} preview={preview}>
+          <img className="case-study-viewer__image" src={src} width={width} height={height} alt={alt} decoding="async" draggable={false} />
+        </CaseStudyViewer>
+      )}
       <figcaption
-        className="px-4 pt-3 text-pretty text-muted-foreground sm:px-0"
+        id={captionId}
+        className={`pt-3 text-pretty text-muted-foreground${bleed ? " px-4 sm:px-0" : ""}`}
         style={{ fontSize: fluidSmall, lineHeight: 1.5 }}
       >
         {nbsp(caption)}

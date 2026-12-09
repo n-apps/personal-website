@@ -69,6 +69,7 @@ export function ScoreCounterPage() {
           alt='A player holding a phone that displays four scores during a tabletop game'
           caption='One phone replaces the score sheet at the table.'
           eager
+          bleed
         />
       </SectionAnimate>
 
