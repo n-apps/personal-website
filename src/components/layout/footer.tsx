@@ -1,5 +1,5 @@
-import { useReducedMotion } from 'motion/react';
 import { usePageVisible } from '@/lib/use-page-visible';
+import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
 import { useEffect, useState, useRef } from "react";
 import { fluidSmall } from "@/lib/typography";
 
@@ -153,7 +153,7 @@ const phrases = ["Ship fast.", "Iterate.", "Repeat."];
 
 function useTypewriter() {
   const [text, setText] = useState("");
-  const reduceMotion = useReducedMotion() === true;
+  const reduceMotion = usePrefersReducedMotion();
   const visible = usePageVisible();
   const position = useRef({ phrase: 0, length: 0, deleting: false });
   useEffect(() => {

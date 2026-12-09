@@ -1,7 +1,8 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
-import { AnimatePresence, m, useReducedMotion } from 'motion/react';
+import { AnimatePresence, m } from 'motion/react';
 import { playPopSound } from '@/lib/ui-sounds';
+import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
 
 const WHEEL_REVEAL_THRESHOLD = 600;
 const TOUCH_REVEAL_THRESHOLD = 140;
@@ -27,7 +28,7 @@ const REVEAL_DURATION_MS = 600;
 
 export function EasterEggFooter() {
   const { pathname } = useLocation();
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [revealed, setRevealed] = useState(false);
   const [bork, setBork] = useState<{ msg: string; key: number } | null>(null);
   const overshootRef = useRef(0);

@@ -8,9 +8,10 @@ import {
   RiPauseMiniFill,
   RiPlayMiniFill,
 } from "@remixicon/react";
-import { AnimatePresence, m, useReducedMotion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { useViewportVideo } from "@/components/ui/use-viewport-video";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { nbsp } from "@/lib/nbsp";
 import {
   fluidBase,
@@ -275,7 +276,7 @@ export function CaseVideo({
   label: string;
   caption: string;
 }) {
-  const reduceMotion = useReducedMotion() === true;
+  const reduceMotion = usePrefersReducedMotion();
   const { videoRef, posterReady, isPlaying, togglePlayback, onPlay, onPause } =
     useViewportVideo(!reduceMotion, src);
 

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { RiContrast2Fill } from "@remixicon/react";
-import { m, useReducedMotion } from "motion/react";
+import { m } from "motion/react";
 import { playToggleSound } from "@/lib/ui-sounds";
 import { readThemePreference, systemPrefersDark, writeThemePreference } from "@/lib/theme";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type ThemeToggleProps = {
   className?: string;
@@ -12,7 +13,7 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
   const [preference, setPreference] = useState(readThemePreference);
   const [systemDark, setSystemDark] = useState(systemPrefersDark);
   const isDark = preference === "dark" || (preference === null && systemDark);
-  const reduceMotion = useReducedMotion() === true;
+  const reduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", isDark);
