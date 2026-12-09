@@ -230,7 +230,6 @@ export function CaseFigure({
   alt,
   caption,
   eager = false,
-  bleed = false,
 }: {
   src: string;
   width: number;
@@ -238,7 +237,6 @@ export function CaseFigure({
   alt: string;
   caption: string;
   eager?: boolean;
-  bleed?: boolean;
 }) {
   const captionId = useId();
   const preview = (
@@ -247,24 +245,22 @@ export function CaseFigure({
       width={width}
       height={height}
       alt={alt}
-      className={bleed ? "case-media w-full rounded-none sm:rounded-xl" : "case-media block w-full rounded-xl"}
+      className="case-media block w-full rounded-xl"
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
       decoding="async"
-      bleed={bleed}
+      bleed={false}
     />
   );
 
   return (
-    <figure className={bleed ? "-mx-4 sm:mx-0" : undefined}>
-      {bleed ? preview : (
-        <CaseStudyViewer label={alt} captionId={captionId} preview={preview}>
-          <img className="case-study-viewer__image" src={src} width={width} height={height} alt={alt} decoding="async" draggable={false} />
-        </CaseStudyViewer>
-      )}
+    <figure>
+      <CaseStudyViewer label={alt} captionId={captionId} preview={preview}>
+        <img className="case-study-viewer__image" src={src} width={width} height={height} alt={alt} decoding="async" draggable={false} />
+      </CaseStudyViewer>
       <figcaption
         id={captionId}
-        className={`pt-3 text-pretty text-muted-foreground${bleed ? " px-4 sm:px-0" : ""}`}
+        className="pt-3 text-pretty text-muted-foreground"
         style={{ fontSize: fluidSmall, lineHeight: 1.5 }}
       >
         {nbsp(caption)}
