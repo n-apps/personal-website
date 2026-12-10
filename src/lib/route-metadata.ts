@@ -64,9 +64,13 @@ export function metadataForPath(pathname: string) {
 }
 
 export function appearanceForPath(pathname: string) {
-  return pathname.startsWith('/missing-tracks-project')
-    ? { favicon: '/favicon-mt.svg', type: 'image/svg+xml', themeColor: '#141b16' }
-    : { favicon: '/favicon-48.png', type: 'image/png', themeColor: '#F55817' };
+  if (pathname.startsWith('/missing-tracks-project')) {
+    return { favicon: '/favicon-mt.svg', type: 'image/svg+xml', themeColor: '#141b16' };
+  }
+  if (/^\/score-counter(?:\/|$)/.test(pathname)) {
+    return { favicon: '/favicon-sc.svg', type: 'image/svg+xml', themeColor: '#F55817' };
+  }
+  return { favicon: '/favicon-48.png', type: 'image/png', themeColor: '#F55817' };
 }
 
 export function metadataValues(metadata: PageMetadata) {
