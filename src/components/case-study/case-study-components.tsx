@@ -16,11 +16,8 @@ import { CaseStudyViewer } from "./case-study-viewer";
 import { nbsp } from "@/lib/nbsp";
 import {
   fluidBase,
-  fluidH1,
   fluidLead,
   fluidSmall,
-  fluidStat,
-  innerGap,
 } from "@/lib/typography";
 
 /** Renders `text` with `term` wrapped in <code>; applies nbsp to surrounding parts */
@@ -49,16 +46,6 @@ export function SectionHeading({ children }: { children: React.ReactNode }) {
     >
       {children}
     </h2>
-  );
-}
-
-/** Sub-section heading inside a case-study section. Renders an <h3> so the
- * document outline stays intact (h1 → h2 → h3), styled to read as a bold lead. */
-export function SubHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <h3 style={{ fontSize: fluidBase, fontWeight: 500, lineHeight: 1.4 }}>
-      {children}
-    </h3>
   );
 }
 
@@ -139,90 +126,45 @@ export function ImagePlaceholder({ label }: { label: string }) {
   );
 }
 
-type Fact = {
-  label: string;
-  value: string;
-};
-
-type Outcome = {
-  value: string;
-  label: string;
-  detail?: string;
-};
-
-/** Shared case-study opening with a balanced title and readable lead. */
-export function CaseHero({
-  title,
-  lede,
-}: {
-  title: string;
-  lede: string;
-}) {
+/** Compact case-study opening: name and one-line tagline. */
+export function CaseHeader({ title, tagline }: { title: string; tagline: string }) {
   return (
-    <header className="flex flex-col" style={{ gap: innerGap }}>
-      <h1
-        style={{
-          fontFamily: "var(--font-serif)",
-          fontSize: fluidH1,
-          lineHeight: 1.15,
-          letterSpacing: "-0.025em",
-        }}
-      >
-        {nbsp(title)}
+    <header>
+      <h1 className="font-sans" style={{ fontSize: fluidBase, fontWeight: 500, lineHeight: 1.5 }}>
+        {title}
       </h1>
-      <p className="max-w-[34rem] text-pretty" style={{ fontSize: fluidLead, lineHeight: 1.55 }}>
-        {nbsp(lede)}
+      <p className="text-pretty text-muted-foreground" style={{ fontSize: fluidSmall, lineHeight: 1.5 }}>
+        {nbsp(tagline)}
       </p>
     </header>
   );
 }
 
-/** Plain-text role, scope, timeframe, and team facts near the opening. */
-export function CaseFacts({ items }: { items: Fact[] }) {
+/** Run of narrative paragraphs with an optional short heading. */
+export function CaseSection({
+  title,
+  paragraphs,
+}: {
+  title?: string;
+  paragraphs: React.ReactNode[];
+}) {
   return (
-    <dl className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-6">
-      {items.map((item) => (
-        <div key={item.label} className="min-w-0">
-          <dt className="text-sm leading-[1.4] text-muted-foreground">
-            {item.label}
-          </dt>
-          <dd className="mt-1 text-pretty text-base leading-[1.4]">{nbsp(item.value)}</dd>
-        </div>
+    <div className="flex flex-col gap-3">
+      {title ? (
+        <h2 className="font-sans" style={{ fontSize: fluidBase, fontWeight: 500, lineHeight: 1.5 }}>
+          {title}
+        </h2>
+      ) : null}
+      {paragraphs.map((paragraph, i) => (
+        <p key={i} className="text-pretty" style={{ fontSize: fluidBase, lineHeight: 1.7 }}>
+          {typeof paragraph === "string" ? nbsp(paragraph) : paragraph}
+        </p>
       ))}
-    </dl>
+    </div>
   );
 }
 
-/** Plain-text outcome metrics for supported results or clearly labelled delivery scope. */
-export function OutcomeGrid({ items }: { items: Outcome[] }) {
-  return (
-    <dl className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 sm:gap-x-6">
-      {items.map((item) => (
-        <div key={item.label}>
-          <dt
-            className="font-mono font-semibold text-foreground tabular-nums"
-            style={{
-              fontSize: fluidStat,
-              lineHeight: 1.15,
-            }}
-          >
-            {item.value}
-          </dt>
-          <dd className="mt-1 text-pretty text-xs leading-[1.4] text-muted-foreground">
-            {item.label}
-          </dd>
-          {item.detail ? (
-            <dd className="mt-1.5 text-pretty text-xs leading-[1.45] text-foreground/70">
-              {item.detail}
-            </dd>
-          ) : null}
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-/** Image plus an evidence-led caption. */
+/** Full-width case-study image with a full-screen view. */
 export function CaseFigure({
   src,
   width,
@@ -235,7 +177,7 @@ export function CaseFigure({
   width: number;
   height: number;
   alt: string;
-  caption: string;
+  caption?: string;
   eager?: boolean;
 }) {
   const captionId = useId();
@@ -255,21 +197,23 @@ export function CaseFigure({
 
   return (
     <figure>
-      <CaseStudyViewer label={alt} captionId={captionId} preview={preview}>
+      <CaseStudyViewer label={alt} captionId={caption ? captionId : undefined} preview={preview}>
         <img className="case-study-viewer__image" src={src} width={width} height={height} alt={alt} decoding="async" draggable={false} />
       </CaseStudyViewer>
-      <figcaption
-        id={captionId}
-        className="pt-3 text-pretty text-muted-foreground"
-        style={{ fontSize: fluidSmall, lineHeight: 1.5 }}
-      >
-        {nbsp(caption)}
-      </figcaption>
+      {caption ? (
+        <figcaption
+          id={captionId}
+          className="pt-3 text-pretty text-muted-foreground"
+          style={{ fontSize: fluidSmall, lineHeight: 1.5 }}
+        >
+          {nbsp(caption)}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
 
-/** Video plus a caption so motion is treated as product evidence. */
+/** Viewport-aware case-study video. */
 export function CaseVideo({
   src,
   poster,
@@ -283,7 +227,7 @@ export function CaseVideo({
   width: number;
   height: number;
   label: string;
-  caption: string;
+  caption?: string;
 }) {
   const reduceMotion = usePrefersReducedMotion();
   const { videoRef, posterReady, isPlaying, togglePlayback, onPlay, onPause } =
@@ -347,12 +291,14 @@ export function CaseVideo({
           </AnimatePresence>
         </m.button>
       </div>
-      <figcaption
-        className="px-4 pt-3 text-pretty text-muted-foreground sm:px-0"
-        style={{ fontSize: fluidSmall, lineHeight: 1.5 }}
-      >
-        {nbsp(caption)}
-      </figcaption>
+      {caption ? (
+        <figcaption
+          className="px-4 pt-3 text-pretty text-muted-foreground sm:px-0"
+          style={{ fontSize: fluidSmall, lineHeight: 1.5 }}
+        >
+          {nbsp(caption)}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }

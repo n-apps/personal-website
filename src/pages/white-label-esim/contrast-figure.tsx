@@ -1,11 +1,10 @@
-import { useId } from 'react';
 import { RiCheckLine } from '@remixicon/react';
 import { CaseStudyViewer } from '@/components/case-study/case-study-viewer';
 import { nbsp } from '@/lib/nbsp';
 import { fluidBase, fluidSmall } from '@/lib/typography';
 
 // Same rule as the prototype's phone preview: compare black and white text
-// against the brand colour and keep the higher WCAG contrast ratio.
+// against the brand color and keep the higher WCAG contrast ratio.
 const BLACK = '#000000';
 const WHITE = '#ffffff';
 const NAIVE_CUTOFF = 0.5;
@@ -79,7 +78,7 @@ function ContrastPanel() {
       <p
         className='pr-8 text-pretty text-foreground'
         style={{ fontSize: fluidBase, lineHeight: 1.5 }}>
-        {nbsp('Text colour = whichever of black or white has the higher contrast ratio against the brand colour')}
+        {nbsp('Text color = whichever of black or white has the higher contrast ratio against the brand color')}
       </p>
       <ul className='mt-5 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3'>
         {samples.map((sample) => (
@@ -109,11 +108,9 @@ function ContrastPanel() {
 }
 
 export function ContrastFigure() {
-  const captionId = useId();
-
   return (
     <figure>
-      <CaseStudyViewer label='Brand colour contrast comparison' captionId={captionId} preview={<ContrastPanel />}>
+      <CaseStudyViewer label='Brand color contrast comparison' preview={<ContrastPanel />}>
         <div
           className='max-h-full w-full max-w-3xl cursor-auto overflow-y-auto rounded-xl overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
           tabIndex={0}
@@ -122,14 +119,6 @@ export function ContrastFigure() {
           <ContrastPanel />
         </div>
       </CaseStudyViewer>
-      <figcaption
-        id={captionId}
-        className='pt-3 text-pretty text-muted-foreground'
-        style={{ fontSize: fluidSmall, lineHeight: 1.5 }}>
-        {nbsp(
-          'Six sample brand colours, scored with the rule the prototype uses. A fixed cut-off would put white text on both blues, where black reads better.',
-        )}
-      </figcaption>
     </figure>
   );
 }

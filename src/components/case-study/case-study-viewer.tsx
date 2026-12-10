@@ -3,7 +3,7 @@ import { RiCloseLine, RiFullscreenLine } from '@remixicon/react';
 
 type CaseStudyViewerProps = {
   label: string;
-  captionId: string;
+  captionId?: string;
   preview: ReactNode;
   children: ReactNode;
 };
