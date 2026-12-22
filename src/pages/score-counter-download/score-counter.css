@@ -86,10 +86,13 @@
   position: relative;
   z-index: 1;
   height: 100%;
-  width: 100%;
-  object-fit: contain;
-  /* Follow the asset's rounded alpha edges, not its transparent letterboxing.
-     The centered shadow separates every edge; the ambient layer grounds it. */
+  width: auto;
+  aspect-ratio: 223 / 459;
+  margin-inline: auto;
+  object-fit: cover;
+  /* The video is opaque, so round it here; the percentages keep the corner circular. */
+  border-radius: 9% / 4.37%;
+  /* The centered shadow separates every edge; the ambient layer grounds it. */
   filter: drop-shadow(0 0 2px oklch(0.35 0.025 65 / 0.12))
     drop-shadow(0 6px 12px oklch(0.35 0.025 65 / 0.08));
 }
