@@ -312,11 +312,10 @@ export function ScoreCounterDownloadPage() {
               )}
             </div>
             <ResponsiveImage
-              sizes='(min-width: 768px) 600px, calc(100vw - 48px)'
-              src='/images/score-counter/score-reviews-hero.png'
-              alt='Friends gathered around a table for game night'
-              width={600}
-              height={600}
+              src='/images/score-counter/game-night.webp'
+              alt='Illustration of four friends laughing over a board game, with Score Counter open on a phone on the table.'
+              width={1448}
+              height={1086}
               loading='lazy'
               className='sc-reviews-cover'
             />
