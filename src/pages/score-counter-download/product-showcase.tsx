@@ -1,10 +1,9 @@
 import { ResponsiveImage } from '@/components/ui/responsive-image';
-import { RiDice5Fill, RiLineChartLine } from '@remixicon/react';
 
 const asset = (name: string) => `/images/score-counter/${name}.png`;
-const phone = 'absolute h-auto outline-none';
+const art = 'h-auto outline-none';
 
-/** Real product assets and proportions from the Paper canvas. */
+/** Close-ups of the app UI, plus an ink podium. Art sits under the text on phones and beside it from `sm`. */
 export function ProductShowcase() {
   return (
     <section
@@ -13,8 +12,8 @@ export function ProductShowcase() {
       <h2 id='features-heading' className='sc-section-title text-center'>
         Simple by <em className='sc-highlight'>design</em>
       </h2>
-      <div className='mt-10 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-2 md:gap-6'>
-        <article className='sc-score-panel relative w-full min-w-0 min-h-[320px] aspect-square overflow-hidden rounded-3xl bg-[#171D1E] text-white md:row-span-2 md:aspect-auto md:rounded-[32px]'>
+      <div className='mt-10 grid grid-cols-1 gap-4 md:mt-16 md:gap-6 lg:grid-cols-2'>
+        <article className='sc-score-panel relative w-full min-w-0 aspect-[350/400] overflow-hidden rounded-3xl bg-[#171D1E] text-white sm:aspect-square md:rounded-[32px] lg:row-span-2 lg:aspect-auto'>
           <div className='absolute inset-x-[6%] top-[6%]'>
             <h3 className='text-[clamp(27px,3vw,39px)] font-extrabold leading-[1.2]'>
               Score your{' '}
@@ -26,18 +25,18 @@ export function ProductShowcase() {
           </div>
           <ResponsiveImage
             src={asset('score-value')}
-            sizes="(min-width: 1280px) 540px, (min-width: 768px) 44vw, 90vw"
-            width={1500}
-            height={1200}
+            sizes="(min-width: 1280px) 590px, (min-width: 1024px) 46vw, 92vw"
+            width={1440}
+            height={1120}
             loading='lazy'
             decoding='async'
-            alt='Score Counter in light and dark themes beside a crossed-out paper score sheet.'
-            className={`${phone} bottom-0 left-[2.5%] w-[95%] md:left-[5%] md:w-[90%]`}
+            alt='A scoreboard in jewel tones beside the color palette list and a saved Card night template.'
+            className={`${art} absolute bottom-0 left-[1%] w-[98%]`}
           />
         </article>
-        <article className='relative w-full min-w-0 min-h-[180px] aspect-[350/202] rounded-3xl bg-[#A0F2E5] text-[#171D1E] md:aspect-[616/294] md:rounded-[32px]'>
-          <div className='absolute left-[5.4%] top-[9%]'>
-            <h3 className='text-[clamp(21px,2.3vw,32px)] font-extrabold leading-[1.18]'>
+        <article className='relative w-full min-w-0 overflow-hidden rounded-3xl bg-[#A0F2E5] text-[#171D1E] sm:aspect-[616/294] md:rounded-[32px]'>
+          <div className='px-6 pt-7 sm:absolute sm:left-[5.4%] sm:top-[9%] sm:p-0'>
+            <h3 className='text-[clamp(24px,2.3vw,32px)] font-extrabold leading-[1.18]'>
               See score
               <br />
               progress
@@ -48,28 +47,26 @@ export function ProductShowcase() {
               who’s pulling ahead, and when.
             </p>
           </div>
-          <div
-            aria-hidden='true'
-            className='absolute right-[7%] top-[13%] h-[70%] w-[32%] rotate-[14deg] rounded-[24px] bg-[#A3C9FF]'
-          />
-          <ResponsiveImage
-            src={asset('score-progress')}
-            sizes="(min-width: 1280px) 130px, (min-width: 768px) 11vw, 22vw"
-            width={1008}
-            height={2130}
-            loading='lazy'
-            decoding='async'
-            alt='Score history graph showing how the lead changes each turn.'
-            className={`${phone} right-[13%] top-[10%] w-[22%] rotate-[8deg] md:top-[-6%]`}
-          />
-          <RiLineChartLine
-            aria-hidden='true'
-            className='absolute bottom-[12%] right-[41%] size-9 rounded-full bg-[#00675D] p-1.5 text-white shadow-[0_1px_2px_oklch(0_0_0/0.12),0_4px_12px_oklch(0_0_0/0.08)] lg:size-16 lg:p-3'
-          />
+          <div className='relative mx-auto mb-4 mt-4 w-[90%] sm:absolute sm:right-[2%] sm:top-[8%] sm:m-0 sm:w-[53%] lg:top-[12%] lg:w-[48%] xl:top-[8%] xl:w-[53%]'>
+            <div
+              aria-hidden='true'
+              className='absolute inset-x-[7%] inset-y-[7%] rotate-[8deg] rounded-[24px] bg-[#A3C9FF]'
+            />
+            <ResponsiveImage
+              src={asset('score-progress')}
+              sizes="(min-width: 1280px) 330px, (min-width: 1024px) 26vw, (min-width: 640px) 54vw, 88vw"
+              width={800}
+              height={600}
+              loading='lazy'
+              decoding='async'
+              alt='Score chart with Ariella’s line highlighted as they come from behind to win with 50.'
+              className={`${art} relative w-full -rotate-[2deg]`}
+            />
+          </div>
         </article>
-        <article className='sc-tools-panel relative w-full min-w-0 min-h-[190px] aspect-[350/202] overflow-hidden rounded-3xl bg-[#FFDBCB] text-[#171D1E] md:aspect-[616/294] md:rounded-[32px]'>
-          <div className='absolute left-[5.4%] top-[9%]'>
-            <h3 className='text-[clamp(20px,2.2vw,31px)] font-extrabold leading-[1.2]'>
+        <article className='relative w-full min-w-0 overflow-hidden rounded-3xl bg-[#FFDBCB] text-[#171D1E] sm:aspect-[616/294] md:rounded-[32px]'>
+          <div className='px-6 pt-7 sm:absolute sm:left-[5.4%] sm:top-[9%] sm:p-0'>
+            <h3 className='text-[clamp(24px,2.2vw,31px)] font-extrabold leading-[1.2]'>
               Dice built in.
               <br />
               Timer built in.
@@ -80,29 +77,51 @@ export function ProductShowcase() {
               switching apps mid-game.
             </p>
           </div>
+          <div className='mb-3 mt-4 flex justify-center px-2 sm:contents'>
+            <ResponsiveImage
+              src={asset('score-dice')}
+              sizes="(min-width: 1280px) 180px, (min-width: 1024px) 14vw, (min-width: 640px) 28vw, 48vw"
+              width={725}
+              height={775}
+              loading='lazy'
+              decoding='async'
+              alt='Two dice showing six and five, for a result of 11.'
+              className={`${art} w-[48%] -rotate-[4deg] sm:absolute sm:right-[26.5%] sm:top-[20%] sm:w-[29%] lg:right-[24.5%] lg:top-[24%] lg:w-[26%] xl:right-[26.5%] xl:top-[20%] xl:w-[29%]`}
+            />
+            <ResponsiveImage
+              src={asset('score-timer')}
+              sizes="(min-width: 1280px) 180px, (min-width: 1024px) 14vw, (min-width: 640px) 28vw, 48vw"
+              width={725}
+              height={775}
+              loading='lazy'
+              decoding='async'
+              alt='Turn timer running with 24 seconds left.'
+              className={`${art} w-[48%] rotate-[4deg] sm:absolute sm:right-[0.5%] sm:top-[14%] sm:w-[29%] lg:top-[18%] lg:w-[26%] xl:top-[14%] xl:w-[29%]`}
+            />
+          </div>
+        </article>
+        <article className='relative w-full min-w-0 overflow-hidden rounded-3xl bg-[#A3C9FF] text-[#171D1E] sm:aspect-[1256/483] md:rounded-[32px] lg:col-span-2'>
+          <div className='px-6 pt-7 sm:absolute sm:left-[4.5%] sm:top-1/2 sm:-translate-y-1/2 sm:p-0'>
+            <h3 className='text-[clamp(27px,4.2vw,54px)] font-extrabold leading-[1.1]'>
+              Crown the
+              <br />
+              <em className='sc-highlight'>winner</em>
+            </h3>
+            <p className='mt-3 text-[clamp(14px,1.6vw,20px)] leading-[1.45] text-[#1D3A63]'>
+              Every game can end on a podium,
+              <br />
+              ready to share.
+            </p>
+          </div>
           <ResponsiveImage
-            src={asset('score-dice')}
-            sizes="(min-width: 1280px) 130px, (min-width: 768px) 11vw, 16.5vw"
-            width={1008}
-            height={2130}
+            src={asset('score-podium')}
+            sizes="(min-width: 1280px) 700px, (min-width: 640px) 55vw, 88vw"
+            width={1130}
+            height={730}
             loading='lazy'
             decoding='async'
-            alt='Built-in dice roller showing a roll of twenty.'
-            className={`${phone} bottom-[9%] right-[26%] w-[16.5%] -rotate-[10deg]`}
-          />
-          <ResponsiveImage
-            src={asset('score-timer')}
-            sizes="(min-width: 1280px) 130px, (min-width: 768px) 11vw, 19vw"
-            width={1008}
-            height={2130}
-            loading='lazy'
-            decoding='async'
-            alt='Game timer with a circular countdown and pause control.'
-            className={`${phone} bottom-[9%] right-[4%] w-[19%] rotate-[6deg]`}
-          />
-          <RiDice5Fill
-            aria-hidden='true'
-            className='absolute bottom-[12%] left-[6%] size-9 -rotate-[10deg] rounded-lg bg-white p-1.5 text-[#8D4E2A] shadow-[0_1px_2px_oklch(0_0_0/0.12),0_4px_12px_oklch(0_0_0/0.08)] lg:size-12 lg:rounded-xl lg:p-2'
+            alt='Ink drawing of three round-eyed characters on a podium. The winner wears a crown.'
+            className={`${art} mx-auto mb-4 mt-3 w-[94%] sm:absolute sm:bottom-[3%] sm:right-[2%] sm:m-0 sm:w-[55%]`}
           />
         </article>
       </div>

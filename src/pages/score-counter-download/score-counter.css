@@ -121,16 +121,12 @@
 }
 
 .sc-score-panel { background-image: radial-gradient(ellipse at 50% 80%, #00675D, #171D1E 65%); }
+/* The page is the same near-black in dark mode, so the panel lifts to keep its edge. */
+.dark .sc-score-panel { background-image: radial-gradient(ellipse at 50% 80%, #00675D, #2B3133 65%); }
 
 .sc-reviews-restart { animation: sc-reviews-rotate 0.35s cubic-bezier(.22, 1, .36, 1) both; }
 @keyframes sc-reviews-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sc-reviews-restart { animation: none; } }
-
-@media (max-width: 359px) {
-  .sc-tools-panel > div { width: 52%; }
-  .sc-tools-panel { min-height: 210px; }
-  .sc-tools-panel > svg { display: none; }
-}
 
 .sc-story-title, .sc-reviews-title { text-wrap: balance; }
 .sc-reviews-section { position: relative; display: grid; gap: 28px; }

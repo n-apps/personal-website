@@ -17,7 +17,7 @@ export const scoreCounterMetadata = {
   ...page('/score-counter', 'Score Counter — Keep Score for Any Game',
     'A simple, ad-free score tracker with built-in dice, timer, and score history. Free for iPhone, iPad, and Android.',
     `${origin}/images/score-counter/metadata.png`),
-  imageAlt: 'Score Counter in use during a board game',
+  imageAlt: 'Score Counter: Keep score. Keep playing. Ink drawing of two hands holding a phone with four players’ scores.',
 };
 
 export const scoreCounterPrivacyMetadata = page('/score-counter/privacy',
