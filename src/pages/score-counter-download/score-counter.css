@@ -64,11 +64,8 @@
 }
 .dark .sc-download::after { opacity: .09; }
 .sc-footer-illustration {
-  /* Feather the perimeter while keeping the central phone and linework crisp. */
-  mask-image:
-    linear-gradient(to right, transparent, #000 12%, #000 86%, transparent),
-    linear-gradient(to bottom, transparent, #000 10%, #000 72%, transparent 99%);
-  mask-composite: intersect;
+  /* Fade the wrists into the page. */
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 98%);
 }
 .sc-download * { letter-spacing: -.01em; }
 .sc-download h1, .sc-download h2, .sc-download h3 { font-weight: 800; }
